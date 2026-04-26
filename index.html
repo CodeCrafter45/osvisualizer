@@ -109,6 +109,11 @@
                         <!-- Metrics like Average Turnaround Time, Average Waiting Time -->
                     </div>
                 </div>
+                
+                <div class="simulation-log glass-panel" id="cpu-log-container" style="display: none;">
+                    <h3><i class="fa-solid fa-terminal"></i> Execution Log</h3>
+                    <ul class="log-list" id="cpu-log"></ul>
+                </div>
             </section>
 
             <!-- Page Replacement Section -->
@@ -161,6 +166,11 @@
                         <!-- Hits and Faults metrics -->
                     </div>
                 </div>
+
+                <div class="simulation-log glass-panel" id="page-log-container" style="display: none;">
+                    <h3><i class="fa-solid fa-terminal"></i> Execution Log</h3>
+                    <ul class="log-list" id="page-log"></ul>
+                </div>
             </section>
 
             <!-- Memory Allocation Section -->
@@ -210,6 +220,11 @@
                     <div class="metrics" id="mem-metrics">
                         <!-- Allocation status -->
                     </div>
+                </div>
+
+                <div class="simulation-log glass-panel" id="mem-log-container" style="display: none;">
+                    <h3><i class="fa-solid fa-terminal"></i> Execution Log</h3>
+                    <ul class="log-list" id="mem-log"></ul>
                 </div>
             </section>
 
@@ -271,6 +286,11 @@
                     <div id="bankers-visualization" class="bankers-visualization">
                         <div class="placeholder-text">Generate tables and run simulation</div>
                     </div>
+                </div>
+
+                <div class="simulation-log glass-panel" id="bankers-log-container" style="display: none;">
+                    <h3><i class="fa-solid fa-terminal"></i> Execution Log</h3>
+                    <ul class="log-list" id="bankers-log"></ul>
                 </div>
             </section>
         </main>

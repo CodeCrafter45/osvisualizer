@@ -602,6 +602,44 @@ td input {
     text-align: center;
 }
 
+/* Simulation Log */
+.simulation-log {
+    margin-top: 1.5rem;
+    max-height: 250px;
+    overflow-y: auto;
+    background: rgba(0,0,0,0.3);
+}
+
+.simulation-log h3 {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.log-list {
+    list-style: none;
+    font-family: monospace;
+    font-size: 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.log-item {
+    padding: 6px 10px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.05);
+    border-left: 3px solid var(--primary);
+    animation: fadeIn 0.3s ease;
+}
+
+.log-item.success { border-color: var(--success); color: var(--success); }
+.log-item.danger { border-color: var(--danger); color: #fca5a5; }
+.log-item.warning { border-color: #f59e0b; color: #fcd34d; }
+
 @keyframes slideIn {
     from {
         opacity: 0;
