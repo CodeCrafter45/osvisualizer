@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OS Concepts Visualizer</title>
+    <meta name="description"
+        content="A comprehensive interactive visualizer for Operating System concepts including CPU Scheduling, Page Replacement, Memory Allocation, and Deadlocks.">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-microchip"></i>
+                <h1>OS Visualizer</h1>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-section="cpu-scheduling">
+                    <i class="fa-solid fa-server"></i>
+                    <span>CPU Scheduling</span>
+                </li>
+                <li data-section="page-replacement">
+                    <i class="fa-solid fa-file-invoice"></i>
+                    <span>Page Replacement</span>
+                </li>
+                <li data-section="memory-allocation">
+                    <i class="fa-solid fa-memory"></i>
+                    <span>Memory Allocation</span>
+                </li>
+                <li data-section="deadlock">
+                    <i class="fa-solid fa-lock"></i>
+                    <span>Deadlock (Banker's)</span>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- CPU Scheduling Section -->
+            <section id="cpu-scheduling" class="content-section active">
+                <header>
+                    <h2>CPU Scheduling</h2>
+                    <p>Visualize First-Come-First-Serve (FCFS), Shortest Job First (SJF), and Round Robin (RR)
+                        algorithms.</p>
+                </header>
+
+                <div class="info-card">
+                    <div class="info-icon"><i class="fa-solid fa-circle-info"></i></div>
+                    <div class="info-content">
+                        <h4>Concept Guide</h4>
+                        <p><strong>What is this?</strong> CPU Scheduling is how the OS decides which process gets to run
+                            on the processor and when. Algorithms optimize for different goals like fairness or speed.
+                        </p>
+                        <p><strong>What are you seeing?</strong> The <strong>Gantt Chart</strong> visualizes the
+                            timeline of execution. The metrics show the average <strong>Turnaround Time</strong> (total
+                            time from arrival to completion) and <strong>Waiting Time</strong> (time spent waiting in
+                            the ready queue).</p>
+                    </div>
+                </div>
+                <div class="controls-panel glass-panel">
+                    <div class="control-group">
+                        <label for="cpu-algo">Algorithm</label>
+                        <select id="cpu-algo">
+                            <option value="fcfs">First-Come-First-Serve (FCFS)</option>
+                            <option value="sjf">Shortest Job First (SJF - Non-preemptive)</option>
+                            <option value="rr">Round Robin (RR)</option>
+                        </select>
+                    </div>
+                    <div class="control-group rr-quantum-group" style="display: none;">
+                        <label for="rr-quantum">Time Quantum</label>
+                        <input type="number" id="rr-quantum" min="1" value="2">
+                    </div>
+                    <button id="add-process-btn" class="btn primary-btn"><i class="fa-solid fa-plus"></i> Add
+                        Process</button>
+                    <button id="run-cpu-btn" class="btn success-btn"><i class="fa-solid fa-play"></i> Run
+                        Simulation</button>
+                    <button id="reset-cpu-btn" class="btn danger-btn"><i class="fa-solid fa-rotate-right"></i>
+                        Reset</button>
+                </div>
+
+                <div class="data-table-container glass-panel">
+                    <table id="cpu-table">
+                        <thead>
+                            <tr>
+                                <th>Process ID</th>
+                                <th>Arrival Time</th>
+                                <th>Burst Time</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cpu-tbody">
+                            <!-- Process rows will be added here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="visualization-panel glass-panel">
+                    <h3>Gantt Chart</h3>
+                    <div id="gantt-chart" class="gantt-chart">
+                        <div class="placeholder-text">Run simulation to view Gantt Chart</div>
+                    </div>
+                    <div class="metrics" id="cpu-metrics">
+                        <!-- Metrics like Average Turnaround Time, Average Waiting Time -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Page Replacement Section -->
+            <section id="page-replacement" class="content-section">
+                <header>
+                    <h2>Page Replacement</h2>
+                    <p>Visualize First-In-First-Out (FIFO) and Least Recently Used (LRU) page replacement algorithms.
+                    </p>
+                </header>
+
+                <div class="info-card">
+                    <div class="info-icon"><i class="fa-solid fa-circle-info"></i></div>
+                    <div class="info-content">
+                        <h4>Concept Guide</h4>
+                        <p><strong>What is this?</strong> When RAM is full, the OS must swap out an old page to bring in
+                            a newly requested one. Algorithms decide <em>which</em> page to replace to minimize future
+                            misses.</p>
+                        <p><strong>What are you seeing?</strong> The boxes represent physical memory frames. A <strong
+                                style="color: var(--success);">Hit</strong> means the requested page was already in RAM.
+                            A <strong style="color: var(--danger);">Fault</strong> means it was missing and had to be
+                            loaded from disk.</p>
+                    </div>
+                </div>
+                <div class="controls-panel glass-panel">
+                    <div class="control-group">
+                        <label for="page-algo">Algorithm</label>
+                        <select id="page-algo">
+                            <option value="fifo">FIFO (First-In-First-Out)</option>
+                            <option value="lru">LRU (Least Recently Used)</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="frames-count">Number of Frames</label>
+                        <input type="number" id="frames-count" min="1" max="10" value="3">
+                    </div>
+                    <div class="control-group">
+                        <label for="reference-string">Reference String (comma separated)</label>
+                        <input type="text" id="reference-string" value="7,0,1,2,0,3,0,4,2,3,0,3,2,1,2,0,1,7,0,1"
+                            placeholder="e.g. 1,2,3,4,1,2">
+                    </div>
+                    <button id="run-page-btn" class="btn success-btn"><i class="fa-solid fa-play"></i> Simulate</button>
+                </div>
+
+                <div class="visualization-panel glass-panel">
+                    <h3>Memory Frames Visualization</h3>
+                    <div id="page-frames-container" class="page-frames-container">
+                        <div class="placeholder-text">Run simulation to view page replacements</div>
+                    </div>
+                    <div class="metrics" id="page-metrics">
+                        <!-- Hits and Faults metrics -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Memory Allocation Section -->
+            <section id="memory-allocation" class="content-section">
+                <header>
+                    <h2>Memory Allocation</h2>
+                    <p>Visualize First Fit and Best Fit contiguous memory allocation strategies.</p>
+                </header>
+
+                <div class="info-card">
+                    <div class="info-icon"><i class="fa-solid fa-circle-info"></i></div>
+                    <div class="info-content">
+                        <h4>Concept Guide</h4>
+                        <p><strong>What is this?</strong> How the OS assigns available blocks of physical memory to
+                            incoming processes. <em>First Fit</em> picks the first block that is large enough. <em>Best
+                                Fit</em> searches all blocks to find the tightest fit, preserving larger blocks for
+                            future processes.</p>
+                        <p><strong>What are you seeing?</strong> The dark grey blocks represent chunks of physical
+                            memory. The colored segments inside them show the processes allocated to those chunks,
+                            leaving the remaining free space visible.</p>
+                    </div>
+                </div>
+                <div class="controls-panel glass-panel">
+                    <div class="control-group">
+                        <label for="mem-algo">Algorithm</label>
+                        <select id="mem-algo">
+                            <option value="first-fit">First Fit</option>
+                            <option value="best-fit">Best Fit</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="block-sizes">Memory Blocks (comma separated)</label>
+                        <input type="text" id="block-sizes" value="100,500,200,300,600" placeholder="e.g. 100,500,200">
+                    </div>
+                    <div class="control-group">
+                        <label for="process-sizes">Process Sizes (comma separated)</label>
+                        <input type="text" id="process-sizes" value="212,417,112,426" placeholder="e.g. 212,417,112">
+                    </div>
+                    <button id="run-mem-btn" class="btn success-btn"><i class="fa-solid fa-play"></i> Allocate</button>
+                </div>
+
+                <div class="visualization-panel glass-panel">
+                    <h3>Memory Blocks Visualization</h3>
+                    <div id="memory-blocks-container" class="memory-blocks-container">
+                        <div class="placeholder-text">Run simulation to view allocation</div>
+                    </div>
+                    <div class="metrics" id="mem-metrics">
+                        <!-- Allocation status -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Deadlock Section -->
+            <section id="deadlock" class="content-section">
+                <header>
+                    <h2>Deadlock Avoidance</h2>
+                    <p>Visualize Banker's Algorithm to find a safe sequence and avoid deadlock.</p>
+                </header>
+
+                <div class="info-card">
+                    <div class="info-icon"><i class="fa-solid fa-circle-info"></i></div>
+                    <div class="info-content">
+                        <h4>Concept Guide</h4>
+                        <p><strong>What is this?</strong> Banker's Algorithm simulates resource allocation to check if
+                            granting a request would lead to a Deadlock (a state where processes wait indefinitely for
+                            each other).</p>
+                        <p><strong>What are you seeing?</strong> The matrices track what resources processes currently
+                            hold (Allocation), their maximum potential needs (Max), and what the system has left
+                            (Available). If the visualizer finds a <strong>Safe Sequence</strong>, it means there is an
+                            order in which all processes can successfully finish!</p>
+                    </div>
+                </div>
+                <div class="controls-panel glass-panel">
+                    <div class="control-group">
+                        <label for="num-processes">Processes</label>
+                        <input type="number" id="num-processes" min="1" max="10" value="5">
+                    </div>
+                    <div class="control-group">
+                        <label for="num-resources">Resource Types</label>
+                        <input type="number" id="num-resources" min="1" max="5" value="3">
+                    </div>
+                    <button id="generate-bankers-btn" class="btn primary-btn"><i class="fa-solid fa-table"></i> Generate
+                        Table</button>
+                    <button id="run-bankers-btn" class="btn success-btn"><i class="fa-solid fa-play"></i> Find Safe
+                        Sequence</button>
+                </div>
+
+                <div id="bankers-tables-container" class="data-table-container glass-panel" style="display: none;">
+                    <!-- Dynamically generated inputs for Allocation, Max, and Available -->
+                    <div class="bankers-input-grid">
+                        <div>
+                            <h4>Allocation Matrix</h4>
+                            <div id="allocation-matrix"></div>
+                        </div>
+                        <div>
+                            <h4>Max Matrix</h4>
+                            <div id="max-matrix"></div>
+                        </div>
+                        <div>
+                            <h4>Available Resources</h4>
+                            <div id="available-resources"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="visualization-panel glass-panel">
+                    <h3>Safe Sequence Validation</h3>
+                    <div id="bankers-visualization" class="bankers-visualization">
+                        <div class="placeholder-text">Generate tables and run simulation</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
